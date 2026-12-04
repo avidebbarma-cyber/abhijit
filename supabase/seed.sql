@@ -5,7 +5,7 @@ insert into public.courses (id, slug, title, summary, description_md, level, pri
 ('11111111-1111-4111-8111-111111111111', 'ai-pm-fundamentals',
  'AI Product Management Fundamentals',
  'Learn how to find, spec, evaluate and launch LLM-powered products.',
- E'A practical course for product managers moving into AI.\n\nYou will learn how to pick problems that suit large language models, write an AI product requirements doc, define evals, reason about cost and latency, and run a safe launch.\n\n**Includes:** an AI tutor on every lesson and unlimited mock AI PM interviews.',
+ E'A practical course for product managers moving into AI.\n\nYou will learn how to pick problems that suit large language models, write an AI product requirements doc, define evals, reason about cost and latency, and run a safe launch.\n\n**Includes:** an AI tutor on every lesson and mock AI PM interviews.',
  'Beginner to intermediate', 4900, true),
 ('22222222-2222-4222-8222-222222222222', 'prompting-for-pms',
  'Prompting for Product Managers',

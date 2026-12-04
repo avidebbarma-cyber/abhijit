@@ -1,26 +1,20 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Header from "@/components/Header";
 
 export const metadata = {
-  title: "Abhijit",
-  description: "Abhijit app",
+  title: { default: "AI PM Academy", template: "%s · AI PM Academy" },
+  description: "Learn AI product management with hands-on courses, an AI tutor and mock interviews.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+      <body className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+          © {new Date().getFullYear()} AI PM Academy
+        </footer>
       </body>
     </html>
   );
