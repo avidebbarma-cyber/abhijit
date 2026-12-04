@@ -41,6 +41,10 @@ cp .env.example .env.local
 npm run dev
 ```
 
+## Deploying
+
+See [DEPLOY.md](DEPLOY.md): Vercel (frontend), Render (backend), Neon (PostgreSQL).
+
 ## Tests
 
 ```bash
