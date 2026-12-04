@@ -1,14 +1,20 @@
-# AI PM Academy
+# AI PM Cohort
 
-An online school for **AI Product Managers**: courses and lessons, a student dashboard,
-an AI tutor on every lesson, mock AI PM interviews, and paid courses through Stripe.
+Website and back office for a live, 8-week **AI Product Management cohort**.
+
+**Phase 1 (this version):**
+- Public site, with landing pages for two audiences
+- Free masterclass sign-up, application form, call booking
+- Instructor admin: leads, funnel, applications, calls and settings
+
+**Coming next:**
+- Phase 2: Razorpay checkout and the student portal
+- Phase 3: assignments, reviews and certificates
 
 | Part | Tool |
 |---|---|
-| Website and server code | [Next.js](https://nextjs.org) 15 (JavaScript, App Router) + Tailwind CSS |
+| Website and server code | [Next.js](https://nextjs.org) 15 (JavaScript, App Router) |
 | Database, login | [Supabase](https://supabase.com) (PostgreSQL + Auth) |
-| AI tutor and interviews | [Claude API](https://platform.claude.com) |
-| Payments | [Stripe](https://stripe.com) Checkout |
 | Hosting | [Vercel](https://vercel.com) |
 
 ## Run it on your computer
@@ -23,32 +29,27 @@ npm run dev               # http://localhost:3000
 
 - Fill `.env.local` with the **Publishable key** and **Secret key** from `npx supabase start`.
 - Local sign-in emails don't really get sent: open **http://127.0.0.1:54324** (Mailpit) to click the magic link.
-- The AI tutor needs `ANTHROPIC_API_KEY`; paid checkout needs Stripe test keys. Everything else works without them.
 - `npx supabase db reset` rebuilds the database from `supabase/migrations` and reloads `supabase/seed.sql`.
 
 ## Folder map
 ```
-src/app/                    pages and API routes
-  page.js                   landing page
-  courses/                  catalog and course pages
-  learn/[slug]/[lessonId]/  lesson viewer + AI tutor
-  dashboard/                "My learning"
-  interview/                mock AI PM interview
-  login/, auth/             sign-in (magic link, Google)
-  api/chat/                 streams Claude replies (tutor + interview)
-  api/checkout/             creates a Stripe Checkout Session
-  api/webhooks/stripe/      enrolls the buyer after payment
-  actions.js                server actions: free enroll, mark lesson complete
-src/components/             shared UI (ChatPanel, CourseCard, ...)
-src/lib/                    Supabase clients, data helpers, AI prompts, Stripe
-supabase/migrations/        database schema and security rules
-supabase/seed.sql           sample courses
+src/app/(site)/        public pages: home, /for/pm, /for/switch, masterclass, apply, call, legal, login
+src/app/(site)/form-actions.js   saves the public forms (validated on the server)
+src/app/admin/         instructor area: overview, leads, applications, calls, settings
+src/components/        shared UI (header, sticky-note board, form fields, ...)
+src/lib/content.js     curriculum, audience copy, FAQ
+src/lib/settings.js    default cohort settings (dates, prices, seats); overridden in Admin → Settings
+supabase/migrations/   database tables and security rules
 ```
 
-## Adding or editing courses
-For now, courses live in the database. Edit them in the Supabase dashboard
-(**Table Editor** → `courses`, `lessons`, `lesson_content`), or add them to `supabase/seed.sql`
-for local development. Lesson text is Markdown; `video_url` can be a YouTube or Vimeo link.
+## Becoming an instructor (admin)
+1. Log in once at `/login?next=/admin` with your email.
+2. In Supabase → **SQL Editor**, run (with your email):
+   ```sql
+   update profiles set role = 'admin'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+3. Open `/admin`. Edit cohort dates, prices and your name under **Settings**.
 
 ## Deploying
 See [DEPLOY.md](DEPLOY.md).

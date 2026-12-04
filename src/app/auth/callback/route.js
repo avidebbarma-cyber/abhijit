@@ -6,7 +6,7 @@ import { safeNextPath } from "@/lib/format";
 export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = safeNextPath(searchParams.get("next"));
+  const next = safeNextPath(searchParams.get("next"), "/app");
 
   if (code) {
     const supabase = await createClient();
