@@ -1,0 +1,27 @@
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 64px 16px;
+  font-family: system-ui, sans-serif;
+}
+
+.status {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.status ul {
+  list-style: none;
+  padding: 0;
+  line-height: 2;
+}
+
+.good {
+  color: #15803d;
+}
+
+.bad {
+  color: #b91c1c;
+}
