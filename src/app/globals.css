@@ -344,3 +344,8 @@ footer a.flink{color:var(--muted);text-underline-offset:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 code{word-break:break-all}
 .side .who span{display:block;overflow-wrap:anywhere}
+
+/* Log out button inside the top nav */
+.nav-form{display:contents}
+.nav{gap:8px}
+@media (max-width:880px){.nav .btn{margin-top:6px}}
