@@ -27,3 +27,6 @@ npm-debug.log*
 /test-results
 .vscode/
 .idea/
+
+# test screenshots
+/tests/output/
