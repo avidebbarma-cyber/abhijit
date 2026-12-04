@@ -17,6 +17,14 @@ Website and back office for a live, 8-week **AI Product Management cohort**.
 | Database, login | [Supabase](https://supabase.com) (PostgreSQL + Auth) |
 | Hosting | [Vercel](https://vercel.com) |
 
+## Docs
+- [docs/PRODUCT.md](docs/PRODUCT.md): what we're building (product spec)
+- [docs/ROADMAP.md](docs/ROADMAP.md): done, next, open to-dos
+- [docs/DECISIONS.md](docs/DECISIONS.md): choices made and why
+- [CLAUDE.md](CLAUDE.md): working rules for anyone (or any Claude session) changing the code
+
+Starting a new session? Clone the repo, read those four files, then share the PRD for what's next.
+
 ## Run it on your computer
 You need **Node.js 20+** and **Docker Desktop** (Supabase runs locally in Docker).
 
@@ -29,6 +37,7 @@ npm run dev               # http://localhost:3000
 
 - Fill `.env.local` with the **Publishable key** and **Secret key** from `npx supabase start`.
 - Local sign-in emails don't really get sent: open **http://127.0.0.1:54324** (Mailpit) to click the magic link.
+- `npm run test:e2e` runs the browser tests (app must be running on :3000).
 - `npx supabase db reset` rebuilds the database from `supabase/migrations` and reloads `supabase/seed.sql`.
 
 ## Folder map
