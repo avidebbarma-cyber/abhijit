@@ -3,10 +3,12 @@ import SiteNav from "@/components/SiteNav";
 import { UtmCapture } from "@/components/Tracking";
 import { WaIcon } from "@/components/icons";
 import { cohortFacts, getSettings } from "@/lib/settings";
+import { getAdmin } from "@/lib/admin";
 import { fmtDate, inr } from "@/lib/format";
 
 export default async function SiteLayout({ children }) {
-  const s = await getSettings();
+  const [s, { user, isAdmin }] = await Promise.all([getSettings(), getAdmin()]);
+  const account = user ? { email: user.email, isAdmin } : null;
   const c = cohortFacts(s);
   const waText = encodeURIComponent("Hi, I have a question about the AI PM course");
 
@@ -23,7 +25,7 @@ export default async function SiteLayout({ children }) {
           </>
         )}
       </div>
-      <SiteNav brand={s.brand} />
+      <SiteNav brand={s.brand} account={account} />
       <main>{children}</main>
       <footer>
         <div className="wrap">
@@ -37,7 +39,8 @@ export default async function SiteLayout({ children }) {
             <Link className="flink" href="/legal/terms">Terms</Link>
             <Link className="flink" href="/legal/privacy">Privacy</Link>
             <Link className="flink" href="/legal/refund">Refund policy</Link>
-            <Link className="flink" href="/admin">Instructor login</Link>
+            {!account && <Link className="flink" href="/login?next=/admin">Instructor login</Link>}
+            {account?.isAdmin && <Link className="flink" href="/admin">Instructor dashboard</Link>}
           </div>
         </div>
       </footer>
