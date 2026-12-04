@@ -1,17 +1,29 @@
-# Python
-__pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-.env
+# dependencies
+/node_modules
 
-# Node / Next.js
-node_modules/
-.next/
-out/
-.env*.local
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
 
-# OS / editors
+# env files (keep the example)
+.env*
+!.env.example
+
+# supabase local state
+supabase/.branches
+supabase/.temp
+
+# vercel
+.vercel
+
+# misc
 .DS_Store
+*.pem
+npm-debug.log*
+/coverage
+/test-results
 .vscode/
 .idea/
